@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Model Disagreement to Disclosure Intelligence — ADAM · DSI 2026</title>
+<meta name="description" content="From Model Disagreement to Disclosure Intelligence: An Agentic Decision Support System for Financial Narratives. Kazim Topuz, Jessica Bedson, Tally Ferguson, Thomas Kim — University of Tulsa, DSI 2026.">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#0e1230; --navy:#1d2657; --navy-soft:#232c66;
+  --gold:#f2b33d; --gold-dark:#a86e06; --cream:#f5efe1; --cream-2:#efe6d0;
+  --ink:#1c2340; --muted:#5b6378; --line:#ddd2b8;
+  --green:#1d9e62; --green-soft:#dcf4e5; --red:#cf3f3f; --red-soft:#fbe3e3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--navy-deep); color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  min-height:100vh; display:flex; flex-direction:column;
+}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif; color:var(--navy); line-height:1.08; margin:.1em 0 .35em}
+h1{font-size:clamp(1.9rem,4.6vw,3rem); font-weight:700}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem); font-weight:700}
+h3{font-size:clamp(1.15rem,2.4vw,1.4rem)}
+p,li{font-size:clamp(1.02rem,2.1vw,1.2rem); line-height:1.55}
+li{margin:.35em 0}
+ul,ol{padding-left:1.25em; margin:.4em 0}
+strong{color:var(--navy)}
+a{color:var(--navy); text-decoration-color:var(--gold); text-underline-offset:3px}
+small,.fine{font-size:.85em; color:var(--muted)}
+header.topbar{
+  display:flex; align-items:center; gap:14px; padding:16px 20px 8px;
+  color:#f4edd9; flex-wrap:wrap; max-width:1120px; width:100%; margin:0 auto;
+}
+.brand{font-weight:800; letter-spacing:.14em; font-size:.85rem; text-transform:uppercase; color:var(--gold)}
+.topbar a.back{color:#f4edd9; text-decoration:none; font-weight:700; font-size:.95rem}
+.topbar a.back:hover{color:var(--gold)}
+main{flex:1; width:min(1120px,96vw); margin:0 auto; padding:10px 16px 32px}
+.page{
+  background:var(--cream); border-radius:18px; padding:clamp(26px,4.5vw,52px) clamp(22px,4.5vw,56px);
+  box-shadow:0 18px 60px rgba(0,0,0,.45); border-top:8px solid var(--gold); margin-top:14px;
+}
+.kicker{font-size:.85rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-dark); margin-bottom:6px}
+.rule{height:3px; width:72px; background:var(--gold); border-radius:2px; margin:14px 0 18px}
+.lede{font-size:clamp(1.12rem,2.4vw,1.4rem); line-height:1.5; color:#2a3358}
+.pill{
+  display:inline-block; font-size:.8rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  background:#7a1f1f; color:#fff; border-radius:99px; padding:5px 12px; margin-bottom:10px;
+}
+.pill.gold{background:var(--gold); color:#231a02}
+.authors{color:var(--muted); font-size:clamp(.98rem,2vw,1.1rem); line-height:1.6}
+.authors b{color:var(--navy)}
+section{margin-top:30px}
+.statgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:18px 0}
+.stat{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 14px; text-align:center}
+.stat b{display:block; font-size:clamp(1.5rem,3.4vw,2.2rem); color:var(--navy); font-variant-numeric:tabular-nums}
+.stat span{font-size:.95rem; color:var(--muted); line-height:1.35; display:block; margin-top:4px}
+table.data{width:100%; border-collapse:collapse; margin:16px 0; font-size:clamp(.98rem,2vw,1.2rem); background:#fff; border-radius:12px; overflow:hidden}
+table.data th,table.data td{padding:11px 14px; text-align:left; border-bottom:1px solid var(--line)}
+table.data th{background:var(--navy); color:#f4edd9; font-size:.92em; letter-spacing:.04em}
+table.data tr.hl td{background:#fbeecd; font-weight:700}
+table.data td.num,table.data th.num{text-align:right; font-variant-numeric:tabular-nums}
+.callout{background:#fff; border-left:6px solid var(--gold); border-radius:10px; padding:14px 18px; margin:16px 0}
+.callout.navy{border-left-color:var(--navy); background:#e9ebf7}
+.callout.red{border-left-color:var(--red); background:var(--red-soft)}
+.callout p{margin:.3em 0}
+.bigmath{font-size:clamp(1.15rem,2.8vw,1.7rem); font-weight:800; color:var(--navy); text-align:center; background:#fff; border:2px solid var(--gold); border-radius:14px; padding:16px 12px; margin:18px 0; line-height:1.5}
+.bigmath .eq{color:var(--gold-dark)}
+.linklist{list-style:none; padding:0; margin:16px 0}
+.linklist li{
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  padding:16px 18px; margin:12px 0;
+}
+.linklist a{font-weight:800; font-size:clamp(1.05rem,2.2vw,1.25rem); text-decoration:none}
+.linklist a:hover{text-decoration:underline; text-decoration-color:var(--gold)}
+.linklist p{margin:.35em 0 0; color:var(--muted); font-size:clamp(.98rem,2vw,1.1rem)}
+.backlink{margin-top:34px; padding-top:18px; border-top:1px solid var(--line)}
+.backlink a{font-weight:800; font-size:1.1rem}
+footer{
+  color:#c9cfe6; text-align:center; padding:18px 16px 26px; font-size:.92rem; line-height:1.5;
+}
+footer a{color:var(--gold)}
+@media (max-width:760px){
+  table.data{font-size:.88rem} table.data th,table.data td{padding:8px 9px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">Kazim Topuz · University of Tulsa</span>
+  <a class="back" href="../">← Back to Research</a>
+</header>
+<main>
+  <article class="page">
+    <div class="kicker">DSI 2026 · University of Tulsa</div>
+    <h1>From Model Disagreement to Disclosure Intelligence: An Agentic Decision Support System for Financial Narratives</h1>
+    <div class="rule"></div>
+
+    <p class="authors">
+      <b>Kazim Topuz</b> (presenter) · <b>Jessica Bedson</b> · <b>Tally Ferguson</b> · <b>Thomas Kim</b><br>
+      University of Tulsa · DSI 2026<br>
+      Contact: <a href="mailto:Kazim-Topuz@utulsa.edu">Kazim-Topuz@utulsa.edu</a> ·
+      <a href="https://www.linkedin.com/in/kazim-topuz-d474">linkedin.com/in/kazim-topuz-d474</a>
+    </p>
+
+    <section>
+      <h2>The premise</h2>
+      <p class="lede">Finding what matters inside a 10-K is hard: tone, economic direction, and informativeness are not the same construct, and no single model reads them all well. ADAM coordinates three — the Loughran &amp; McDonald dictionary, FinBERT, and an LLM adjudicator — with Context &amp; Quality evidence, so disagreement between the models becomes the signal, not the noise.</p>
+    </section>
+
+    <section>
+      <h2>The data</h2>
+      <div class="statgrid">
+        <div class="stat"><b>55</b><span>firms — 5 per GICS sector</span></div>
+        <div class="stat"><b>11</b><span>GICS sectors</span></div>
+        <div class="stat"><b>550</b><span>firm-year 10-Ks, 2016–2025</span></div>
+        <div class="stat"><b>143,372</b><span>ADAM-eligible focal paragraphs</span></div>
+        <div class="stat"><b>32,407</b><span>historical context paragraphs, 2014–2015</span></div>
+        <div class="stat"><b>175,779</b><span>paragraphs in total</span></div>
+        <div class="stat"><b>300</b><span>paragraph human reference set — 144 Item&nbsp;1A / 156 Item&nbsp;7</span></div>
+      </div>
+      <p class="fine">Focal paragraphs (143,372) plus historical context (32,407) = 175,779 total. The human reference set is 300 paragraphs: 144 from Item&nbsp;1A (Risk Factors) and 156 from Item&nbsp;7 (MD&amp;A).</p>
+    </section>
+
+    <section>
+      <h2>Headline results</h2>
+      <div class="callout red">
+        <p><span class="pill">Preliminary — Validation Ongoing</span></p>
+        <p><strong>All results below are preliminary — validation ongoing.</strong> The research is still ongoing; figures may change as validation continues.</p>
+      </div>
+
+      <h3>Sentiment accuracy <small>(PRELIMINARY — VALIDATION ONGOING)</small></h3>
+      <table class="data">
+        <thead><tr><th>Model</th><th class="num">Sentiment accuracy</th></tr></thead>
+        <tbody>
+          <tr><td>Loughran &amp; McDonald dictionary</td><td class="num">37.3%</td></tr>
+          <tr><td>FinBERT</td><td class="num">60.7%</td></tr>
+          <tr><td>Ensemble (LM + FinBERT)</td><td class="num">58.7%</td></tr>
+          <tr class="hl"><td>ADAM</td><td class="num">82.7%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Direction &amp; informativeness <small>(PRELIMINARY — VALIDATION ONGOING)</small></h3>
+      <div class="statgrid">
+        <div class="stat"><b>83.3%</b><span>ADAM direction accuracy</span></div>
+        <div class="stat"><b>71.4%</b><span>ADAM informativeness accuracy</span></div>
+      </div>
+
+      <h3>Where the models disagree <small>(PRELIMINARY — VALIDATION ONGOING)</small></h3>
+      <p>The base models disagreed on <strong>162 of 300</strong> reference paragraphs — <strong>54%</strong> of the set. That is where ADAM earns its keep:</p>
+      <div class="statgrid">
+        <div class="stat"><b>54%</b><span>disagreement — 162 / 300 paragraphs</span></div>
+        <div class="stat"><b>76.5%</b><span>ADAM accuracy on the disagreement cases</span></div>
+        <div class="stat"><b>89.6%</b><span>ADAM correct on the 77 paragraphs where both base models were wrong (69 / 77)</span></div>
+      </div>
+
+      <h3>Informativeness macro-F1 <small>(PRELIMINARY — VALIDATION ONGOING)</small></h3>
+      <div class="bigmath">0.453 <span class="eq">→</span> 0.469 <span class="eq">→</span> 0.607</div>
+      <p>Judge-only 0.453 → Base 0.469 → Full ADAM 0.607. The architectural gain is informativeness: the LLM Judge alone already reaches 82.0% sentiment and 84.0% direction accuracy, so ADAM's proven gain over the Judge is in informativeness, not everywhere.</p>
+      <p class="fine">Research still ongoing — all figures above are preliminary and subject to validation.</p>
+    </section>
+
+    <section>
+      <h2>Explore the study</h2>
+      <ul class="linklist">
+        <li>
+          <a href="https://mindsyourai.github.io/financial-disclosure-intelligence/">Micro-learning site</a>
+          <p>Learn the study by playing it — 5 episodes, 15 questions, 600 XP.</p>
+        </li>
+        <li>
+          <a href="https://mindsyourai.github.io/financial-disclosure-basics/">Financial Disclosure Basics</a>
+          <p>The 5-minute primer — 8 flip cards covering the study's key terms.</p>
+        </li>
+        <li>
+          <a href="https://mindsyourai.github.io/financial-disclosure-intelligence/financial-disclosure-intelligence-lecture.pdf">Lecture PDF</a>
+          <p>The full lecture in print — 77 pages, every episode and game as before/after pairs.</p>
+        </li>
+        <li>
+          <a href="https://mindsyourai.github.io/financial-disclosure-presentation/">Presentation deck</a>
+          <p>The ~20-minute talk — 39 cards, from the 10-K to ADAM's takeaways.</p>
+        </li>
+        <li>
+          <a href="https://mindsyourai.github.io/dsi2026/">DSI talk deck</a>
+          <p>The DSI 2026 talk — 33 cards in MK's exact order, results as accuracy tables.</p>
+        </li>
+        <li>
+          <a href="https://mindsyourai.github.io/dsi2026v2/">DSI talk deck v2</a>
+          <p>The revised DSI talk — 26 cards from the 25-slide academic PDF, with an interactive LM word game.</p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="backlink">
+      <a href="../">← Back to Research</a>
+    </div>
+  </article>
+</main>
+<footer>
+  Kazim Topuz · University of Tulsa · <a href="mailto:Kazim-Topuz@utulsa.edu">Kazim-Topuz@utulsa.edu</a> · <a href="https://www.linkedin.com/in/kazim-topuz-d474">LinkedIn</a>
+</footer>
+</body>
+</html>
