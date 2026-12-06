@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Kazim Topuz · University of Tulsa</title>
+<meta name="description" content="Research by Kazim Topuz, University of Tulsa. Studies, decks, and learning materials — starting with Financial Disclosure Intelligence (ADAM, DSI 2026).">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#0e1230; --navy:#1d2657; --navy-soft:#232c66;
+  --gold:#f2b33d; --gold-dark:#a86e06; --cream:#f5efe1; --cream-2:#efe6d0;
+  --ink:#1c2340; --muted:#5b6378; --line:#ddd2b8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--navy-deep); color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  min-height:100vh; display:flex; flex-direction:column;
+}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif; color:var(--navy); line-height:1.08; margin:.1em 0 .35em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem); font-weight:700}
+h2{font-size:clamp(1.4rem,3vw,1.9rem); font-weight:700}
+p{font-size:clamp(1.05rem,2.2vw,1.25rem); line-height:1.55}
+a{color:var(--navy); text-decoration-color:var(--gold); text-underline-offset:3px}
+header.topbar{
+  display:flex; align-items:center; gap:14px; padding:16px 20px 8px;
+  color:#f4edd9; flex-wrap:wrap; max-width:1120px; width:100%; margin:0 auto;
+}
+.brand{font-weight:800; letter-spacing:.14em; font-size:.85rem; text-transform:uppercase; color:var(--gold)}
+main{flex:1; width:min(1120px,96vw); margin:0 auto; padding:10px 16px 32px}
+.hero{
+  background:var(--cream); border-radius:18px; padding:clamp(26px,4.5vw,52px) clamp(22px,4.5vw,56px);
+  box-shadow:0 18px 60px rgba(0,0,0,.45); border-top:8px solid var(--gold); margin-top:14px;
+}
+.kicker{font-size:.85rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-dark); margin-bottom:6px}
+.rule{height:3px; width:72px; background:var(--gold); border-radius:2px; margin:14px 0 18px}
+.lede{font-size:clamp(1.15rem,2.5vw,1.45rem); line-height:1.45; color:#2a3358}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:26px}
+.card{
+  display:block; background:#fff; border:1px solid var(--line); border-radius:16px;
+  padding:24px 22px; text-decoration:none; color:var(--ink);
+  border-top:6px solid var(--gold); transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:hover{transform:translateY(-3px); box-shadow:0 12px 32px rgba(14,18,48,.18)}
+.card h2{margin-top:0}
+.card p{font-size:1.02rem; color:var(--muted); margin:.4em 0}
+.card .go{font-weight:800; color:var(--navy); margin-top:12px; display:block}
+.card .go span{color:var(--gold-dark)}
+.card.coming{border-top-color:var(--navy); background:var(--cream-2); cursor:default}
+.card.coming:hover{transform:none; box-shadow:none}
+.tag{
+  display:inline-block; background:var(--navy); color:#f4edd9; border-radius:99px;
+  padding:5px 13px; font-size:.85rem; font-weight:700; letter-spacing:.04em; margin-bottom:10px;
+}
+.tag.gold{background:var(--gold); color:#231a02}
+footer{
+  color:#c9cfe6; text-align:center; padding:18px 16px 26px; font-size:.92rem; line-height:1.5;
+}
+footer a{color:var(--gold)}
+@media (max-width:600px){ .cards{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">Kazim Topuz · University of Tulsa</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="kicker">Research</div>
+    <h1>Research</h1>
+    <div class="rule"></div>
+    <p class="lede">Research by Kazim Topuz, University of Tulsa — studies, talks, and learning materials, collected in one place.</p>
+
+    <div class="cards">
+      <a class="card" href="financial-disclosure-intelligence/">
+        <span class="tag">DSI 2026</span>
+        <h2>Financial Disclosure Intelligence</h2>
+        <p>From Model Disagreement to Disclosure Intelligence: an agentic decision support system for financial narratives (ADAM).</p>
+        <p>Micro-learning site, lecture PDF, presentation and DSI talk decks — all in one study page.</p>
+        <span class="go">Open the study <span>→</span></span>
+      </a>
+
+      <div class="card coming">
+        <span class="tag gold">Coming soon</span>
+        <h2>More research coming</h2>
+        <p>Future studies will join here as cards, each with its own folder — the hub is built to grow.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  Kazim Topuz · University of Tulsa · <a href="mailto:Kazim-Topuz@utulsa.edu">Kazim-Topuz@utulsa.edu</a> · <a href="https://www.linkedin.com/in/kazim-topuz-d474">LinkedIn</a>
+</footer>
+</body>
+</html>
